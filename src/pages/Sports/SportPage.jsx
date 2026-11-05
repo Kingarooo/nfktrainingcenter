@@ -14,6 +14,16 @@ import MuaythaiThumbnail04 from '../../assets/sport/muaythai/muaythai_thumbnail_
 import MuaythaiThumbnail05 from '../../assets/sport/muaythai/muaythai_thumbnail_05.jpg';
 import JiujitsuThumbnail from '../../assets/sport/jiujitsu/jiujitsu_thumbnail_01.jpg';
 import KarateThumbnail from '../../assets/sport/karate/karate_thumbnail_01.jpg';
+import JrPerformanceThumbnail01 from '../../assets/sport/jrperformance/jrperformance_thumbnail_01.jpg';
+import JrPerformanceThumbnail02 from '../../assets/sport/jrperformance/jrperformance_thumbnail_02.jpg';
+import JrPerformanceThumbnail03 from '../../assets/sport/jrperformance/jrperformance_thumbnail_03.jpg';
+import JrPerformanceThumbnail04 from '../../assets/sport/jrperformance/jrperformance_thumbnail_04.jpg';
+import JrPerformanceThumbnail05 from '../../assets/sport/jrperformance/jrperformance_thumbnail_05.jpg';
+import JrPerformanceThumbnail06 from '../../assets/sport/jrperformance/jrperformance_thumbnail_06.jpg';
+import JrPerformanceThumbnail07 from '../../assets/sport/jrperformance/jrperformance_thumbnail_07.jpg';
+import JrPerformanceThumbnail08 from '../../assets/sport/jrperformance/jrperformance_thumbnail_08.jpg';
+import JrPerformanceThumbnail09 from '../../assets/sport/jrperformance/jrperformance_thumbnail_09.jpg';
+import JrPerformanceThumbnail10 from '../../assets/sport/jrperformance/jrperformance_thumbnail_10.jpg';
 
 const sportImages = {
   'kickboxing-muaythai': [
@@ -21,18 +31,25 @@ const sportImages = {
     MuaythaiThumbnail01, MuaythaiThumbnail02, MuaythaiThumbnail03, MuaythaiThumbnail04, MuaythaiThumbnail05,
     BoxeThumbnail
   ],
+  'jr-performance': [
+    JrPerformanceThumbnail01, JrPerformanceThumbnail02, JrPerformanceThumbnail03, JrPerformanceThumbnail04,
+    JrPerformanceThumbnail05, JrPerformanceThumbnail06, JrPerformanceThumbnail07, JrPerformanceThumbnail08,
+    JrPerformanceThumbnail09, JrPerformanceThumbnail10
+  ],
   'jiu jitsu': [JiujitsuThumbnail],
   karaté: [KarateThumbnail]
 };
 
 const sportNames = {
   'kickboxing-muaythai': 'KICKBOXING / MUAY THAI',
+  'jr-performance': 'JÚNIOR PERFORMANCE',
   'jiu jitsu': 'JIU JITSU',
   karaté: 'KARATÉ'
 };
 
 const sportDescriptions = {
-  'kickboxing-muaythai': 'O Kickboxing e o Muay Thai são modalidades irmãs que combinam a potência dos golpes de punho e perna com a tradição da arte marcial tailandesa das oito armas. As aulas incluem ainda as categorias Geral e Funcional, treinos de condicionamento físico que complementam a preparação de qualquer atleta de combate, adequado tanto a iniciantes como a atletas experientes.'
+  'kickboxing-muaythai': 'O Kickboxing e o Muay Thai são modalidades irmãs que combinam a potência dos golpes de punho e perna com a tradição da arte marcial tailandesa das oito armas. As aulas incluem ainda as categorias Geral e Funcional, treinos de condicionamento físico que complementam a preparação de qualquer atleta de combate, adequado tanto a iniciantes como a atletas experientes.',
+  'jr-performance': 'O Junior Performance é um programa de treino para crianças onde nós nos focamos em que eles tenham força, agilidade, coordenação e resistência, enquanto se divertem. Para isso utilizamos jogos, circuitos e adicionamos técnicas essenciais de combate — nomeadamente do Kickboxing e do Jiu-Jitsu. Nós acreditamos que antes de se especializarem em um desporto, o melhor é ampliar o leque deles de movimentos e capacidades físicas.'
 };
 
 const SportPage = () => {

@@ -4,7 +4,8 @@ import InfoIcon from '../../components/shared/InfoIcon';
 import {
   KickboxingThumbnail,
   BjjThumbnail,
-  KarateThumbnail
+  KarateThumbnail,
+  JrPerformanceThumbnail
 } from '../../constants/sportImages';
 import { useNavigate } from 'react-router-dom';
 
@@ -16,9 +17,18 @@ const sports = [
     description: 'Combinação perfeita de punhos e pernas com a arte das oito armas.',
     submodalities: [
       'Kick/Muay Geral',
-      'Kick/Muay Funcional',
-      'Kick/Muay Iniciados',
+      'Kick/Muay Funcional e Bag Workout',
       'Kick/Muay Avançados'
+    ]
+  },
+  {
+    name: 'JÚNIOR PERFORMANCE',
+    slug: 'jr-performance',
+    image: JrPerformanceThumbnail,
+    description: 'Força, agilidade, coordenação e resistência para crianças, através de jogos, circuitos e técnicas de combate.',
+    submodalities: [
+      '6-9 anos',
+      '10-12 anos'
     ]
   },
   {

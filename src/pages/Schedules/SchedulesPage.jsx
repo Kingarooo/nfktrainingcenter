@@ -8,33 +8,50 @@ const commonSunday = [
 // Kickboxing & Muaythai schedule, organized by training level (includes Geral/Funcional conditioning classes)
 const kickboxingMuaythaiSchedule = {
   Segunda: [
-    { time: "07:00", class: "Kick/Muay Geral" },
-    { time: "18:00", class: "Kick/Muay Iniciados" },
-    { time: "19:00", class: "Kick/Muay Avançados / Competição" }
+    { time: "07:00 - 08:00", class: "Kick/Muay Geral" },
+    { time: "18:00 - 19:00", class: "Kick/Muay Geral" },
+    { time: "19:00 - 20:00", class: "Kick/Muay Avançados" }
   ],
   Terça: [
-    { time: "18:00", class: "Kick/Muay Funcional" },
-    { time: "19:00", class: "Kick/Muay Geral" },
-    { time: "20:00", class: "Kick/Muay Geral" }
+    { time: "18:00 - 19:00", class: "Kick/Muay Funcional e Bag Workout" },
+    { time: "19:00 - 20:30", class: "Kick/Muay Geral" }
   ],
   Quarta: [
-    { time: "07:00", class: "Kick/Muay Geral" },
-    { time: "18:00", class: "Kick/Muay Iniciados" },
-    { time: "19:00", class: "Kick/Muay Avançados / Competição" }
+    { time: "07:00 - 08:00", class: "Kick/Muay Geral" },
+    { time: "18:00 - 19:00", class: "Kick/Muay Geral" },
+    { time: "19:00 - 20:00", class: "Kick/Muay Avançados" }
   ],
   Quinta: [
-    { time: "18:00", class: "Kick/Muay Funcional" },
-    { time: "19:00", class: "Kick/Muay Geral" },
-    { time: "20:00", class: "Kick/Muay Geral" }
+    { time: "18:00 - 19:00", class: "Kick/Muay Funcional e Bag Workout" },
+    { time: "19:00 - 20:30", class: "Kick/Muay Geral" }
   ],
   Sexta: [
-    { time: "07:00", class: "Kick/Muay Geral" },
-    { time: "18:00", class: "Kick/Muay Treino de Saco" },
-    { time: "19:00", class: "Kick/Muay Geral" },
-    { time: "20:00", class: "Kick/Muay Geral" }
+    { time: "07:00 - 08:00", class: "Kick/Muay Geral" },
+    { time: "18:00 - 19:00", class: "Kick/Muay Funcional e Bag Workout" },
+    { time: "19:00 - 20:30", class: "Kick/Muay Geral" }
   ],
   Sábado: [
-    { time: "11:00", class: "Kick/Muay Sparring" }
+    { time: "11:00 - 12:00", class: "Kick/Muay Geral" }
+  ],
+  Domingo: commonSunday
+};
+
+// Júnior Performance schedule, split by age group
+const juniorPerformanceSchedule = {
+  Segunda: [],
+  Terça: [
+    { time: "17:15 - 18:00", class: "JR Performance (6-9 anos)" },
+    { time: "18:00 - 19:00", class: "JR Performance (10-12 anos)" }
+  ],
+  Quarta: [],
+  Quinta: [],
+  Sexta: [
+    { time: "17:15 - 18:00", class: "JR Performance (6-9 anos)" },
+    { time: "18:00 - 19:00", class: "JR Performance (10-12 anos)" }
+  ],
+  Sábado: [
+    { time: "09:15 - 10:00", class: "JR Performance (6-9 anos)" },
+    { time: "10:00 - 11:00", class: "JR Performance (10-12 anos)" }
   ],
   Domingo: commonSunday
 };
@@ -117,7 +134,7 @@ const scheduleOptions = [
   {
     key: "Todos",
     labels: ["Todas as Modalidades"],
-    schedule: combineSchedules(kickboxingMuaythaiSchedule, bjjSchedule, karateSchedule),
+    schedule: combineSchedules(kickboxingMuaythaiSchedule, bjjSchedule, karateSchedule, juniorPerformanceSchedule),
   },
   {
     key: "Kickboxing",
@@ -133,6 +150,11 @@ const scheduleOptions = [
     key: "Jiu-Jitsu",
     labels: ["Jiu-Jitsu", "No-Gi"],
     schedule: bjjSchedule,
+  },
+  {
+    key: "JR Performance",
+    labels: ["JR Performance"],
+    schedule: juniorPerformanceSchedule,
   },
 ];
 
