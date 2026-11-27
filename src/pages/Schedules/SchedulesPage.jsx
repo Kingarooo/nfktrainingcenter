@@ -40,18 +40,18 @@ const kickboxingMuaythaiSchedule = {
 const juniorPerformanceSchedule = {
   Segunda: [],
   Terça: [
-    { time: "17:15 - 18:00", class: "JR Performance (6-9 anos)" },
-    { time: "18:00 - 19:00", class: "JR Performance (10-12 anos)" }
+    { time: "17:15 - 18:00", class: "JR Performance - Nível I (6-9 anos)" },
+    { time: "18:00 - 19:00", class: "JR Performance - Nível II (10-12 anos)" }
   ],
   Quarta: [],
-  Quinta: [],
-  Sexta: [
-    { time: "17:15 - 18:00", class: "JR Performance (6-9 anos)" },
-    { time: "18:00 - 19:00", class: "JR Performance (10-12 anos)" }
+  Quinta: [
+    { time: "17:15 - 18:00", class: "JR Performance - Nível I (6-9 anos)" },
+    { time: "18:00 - 19:00", class: "JR Performance - Nível II (10-12 anos)" }
   ],
+  Sexta: [],
   Sábado: [
-    { time: "09:15 - 10:00", class: "JR Performance (6-9 anos)" },
-    { time: "10:00 - 11:00", class: "JR Performance (10-12 anos)" }
+    { time: "09:15 - 10:00", class: "JR Performance - Nível I (6-9 anos)" },
+    { time: "10:00 - 11:00", class: "JR Performance - Nível II (10-12 anos)" }
   ],
   Domingo: commonSunday
 };
@@ -63,7 +63,7 @@ const bjjSchedule = {
     { time: "20:00", class: "Jiu-Jitsu" }
   ],
   Terça: [
-    { time: "20:00", class: "Jiu-Jitsu" }
+    { time: "20:00", class: "No-Gi" }
   ],
   Quarta: [
     { time: "12:00", class: "Jiu-Jitsu" },
