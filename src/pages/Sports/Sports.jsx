@@ -96,10 +96,10 @@ const Sports = () => {
               onClick={() => navigate(`/modalidade/${sport.slug || sport.name.toLowerCase()}`)}
               className={`group relative overflow-hidden bg-nfk-gray border border-nfk-gray hover:border-nfk-red transition-all duration-300 transform hover:scale-105 ${
                 gridVisible ? 'animate-fade-in-up' : ''
-              }`}
+              } ${index === 0 || index === 3 ? 'lg:col-span-2' : ''}`}
               style={{ animationDelay: `${index * 100}ms` }}
             >
-              <div className="aspect-square relative">
+              <div className={`aspect-square relative ${index === 0 || index === 3 ? 'lg:absolute lg:inset-0 lg:aspect-auto' : ''}`}>
                 <img 
                   src={sport.image}
                   alt={sport.name}

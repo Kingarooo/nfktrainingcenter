@@ -86,16 +86,16 @@ export const kickboxingSchedule = {
 
 export const jrPerformanceSchedule = {
   Terça: [
-    { time: "17:15 - 18:00", class: "Nível I (6-9 anos)" },
-    { time: "18:00 - 19:00", class: "Nível II (10-12 anos)" }
+    { time: "17:15 - 18:00", class: "JR Performance I" },
+    { time: "18:00 - 19:00", class: "JR Performance II" }
   ],
   Quinta: [
-    { time: "17:15 - 18:00", class: "Nível I (6-9 anos)" },
-    { time: "18:00 - 19:00", class: "Nível II (10-12 anos)" }
+    { time: "17:15 - 18:00", class: "JR Performance I" },
+    { time: "18:00 - 19:00", class: "JR Performance II" }
   ],
   Sábado: [
-    { time: "09:15 - 10:00", class: "Nível I (6-9 anos)" },
-    { time: "10:00 - 11:00", class: "Nível II (10-12 anos)" }
+    { time: "09:15 - 10:00", class: "JR Performance I" },
+    { time: "10:00 - 11:00", class: "JR Performance II" }
   ],
   Domingo: [
     { time: "Descanso", class: "Até os guerreiros merecem descanso" }

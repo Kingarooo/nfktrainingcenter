@@ -8,30 +8,30 @@ const commonSunday = [
 // Kickboxing & Muaythai schedule, organized by training level (includes Geral/Funcional conditioning classes)
 const kickboxingMuaythaiSchedule = {
   Segunda: [
-    { time: "07:00 - 08:00", class: "Kick/Muay Geral" },
-    { time: "18:00 - 19:00", class: "Kick/Muay Geral" },
-    { time: "19:00 - 20:00", class: "Kick/Muay Avançados" }
+    { time: "07:00", class: "Kick/Muay Geral" },
+    { time: "18:00", class: "Kick/Muay Geral" },
+    { time: "19:00", class: "Kick/Muay Avançados" }
   ],
   Terça: [
-    { time: "18:00 - 19:00", class: "Kick/Muay Funcional e Bag Workout" },
+    { time: "18:00", class: "Kick/Muay Funcional e Bag Workout" },
     { time: "19:00 - 20:30", class: "Kick/Muay Geral" }
   ],
   Quarta: [
-    { time: "07:00 - 08:00", class: "Kick/Muay Geral" },
-    { time: "18:00 - 19:00", class: "Kick/Muay Geral" },
-    { time: "19:00 - 20:00", class: "Kick/Muay Avançados" }
+    { time: "07:00", class: "Kick/Muay Geral" },
+    { time: "18:00", class: "Kick/Muay Geral" },
+    { time: "19:00", class: "Kick/Muay Avançados" }
   ],
   Quinta: [
-    { time: "18:00 - 19:00", class: "Kick/Muay Funcional e Bag Workout" },
-    { time: "19:00 - 20:30", class: "Kick/Muay Geral" }
+    { time: "18:00", class: "Kick/Muay Funcional e Bag Workout" },
+    { time: "19:00", class: "Kick/Muay Geral" }
   ],
   Sexta: [
-    { time: "07:00 - 08:00", class: "Kick/Muay Geral" },
-    { time: "18:00 - 19:00", class: "Kick/Muay Funcional e Bag Workout" },
-    { time: "19:00 - 20:30", class: "Kick/Muay Geral" }
+    { time: "07:00", class: "Kick/Muay Geral" },
+    { time: "18:00", class: "Kick/Muay Funcional e Bag Workout" },
+    { time: "19:00", class: "Kick/Muay Geral" }
   ],
   Sábado: [
-    { time: "11:00 - 12:00", class: "Kick/Muay Geral" }
+    { time: "11:00", class: "Kick/Muay Geral" }
   ],
   Domingo: commonSunday
 };
@@ -40,18 +40,18 @@ const kickboxingMuaythaiSchedule = {
 const juniorPerformanceSchedule = {
   Segunda: [],
   Terça: [
-    { time: "17:15 - 18:00", class: "JR Performance - Nível I (6-9 anos)" },
-    { time: "18:00 - 19:00", class: "JR Performance - Nível II (10-12 anos)" }
+    { time: "17:15 - 18:00", class: "JR Performance I" },
+    { time: "18:00", class: "JR Performance II" }
   ],
   Quarta: [],
   Quinta: [
-    { time: "17:15 - 18:00", class: "JR Performance - Nível I (6-9 anos)" },
-    { time: "18:00 - 19:00", class: "JR Performance - Nível II (10-12 anos)" }
+    { time: "17:15 - 18:00", class: "JR Performance I" },
+    { time: "18:00", class: "JR Performance II" }
   ],
   Sexta: [],
   Sábado: [
-    { time: "09:15 - 10:00", class: "JR Performance - Nível I (6-9 anos)" },
-    { time: "10:00 - 11:00", class: "JR Performance - Nível II (10-12 anos)" }
+    { time: "09:15 - 10:00", class: "JR Performance I" },
+    { time: "10:00", class: "JR Performance II" }
   ],
   Domingo: commonSunday
 };
@@ -153,7 +153,7 @@ const scheduleOptions = [
   },
   {
     key: "JR Performance",
-    labels: ["JR Performance"],
+    labels: ["JR Performance I (6-9 anos)", "JR Performance II (10-12 anos)"],
     schedule: juniorPerformanceSchedule,
   },
 ];
