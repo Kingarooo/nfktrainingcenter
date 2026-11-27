@@ -89,7 +89,7 @@ export const jrPerformanceSchedule = {
     { time: "17:15 - 18:00", class: "JR Performance I" },
     { time: "18:00 - 19:00", class: "JR Performance II" }
   ],
-  Quinta: [
+  Sexta: [
     { time: "17:15 - 18:00", class: "JR Performance I" },
     { time: "18:00 - 19:00", class: "JR Performance II" }
   ],

@@ -6,6 +6,7 @@ import Sports from '../Sports/Sports';
 import Coaches from '../Coaches/Coaches';
 import Timetable from '../Schedules/Timetable';
 import Contact from './Contact';
+import GoogleMapsCTA from './GoogleMapsCTA';
 
 const Landing = () => {
   const location = useLocation();
@@ -30,6 +31,7 @@ const Landing = () => {
       <Sports />
       <Coaches />
       <Contact />
+      <GoogleMapsCTA />
     </>
   );
 };

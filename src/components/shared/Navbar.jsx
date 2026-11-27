@@ -1,7 +1,10 @@
 import React from 'react';
 import { Navbar, NavbarBrand, NavbarContent, NavbarItem, NavbarMenu, NavbarMenuItem, Link } from "@heroui/react";
 import logoNfk from '../../assets/Logo_NFK.jpg';
+import mapPin from '../../assets/nfk-map-pin.png';
+import { GOOGLE_MAPS_REVIEWS_URL } from '../../constants/googleMaps';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { Menu, X } from 'lucide-react';
 
 
 export default function App() {
@@ -47,18 +50,11 @@ export default function App() {
         <NavbarContent className="sm:hidden" justify="start">
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="relative flex flex-col justify-center items-center w-8 h-8 z-50"
+            className="relative flex justify-center items-center w-10 h-10 z-50 rounded-lg border border-white/30 bg-nfk-black text-white"
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
           >
-            <span className={`relative block w-6 h-0.5 bg-white transition-all duration-300 ${
-              isMenuOpen ? 'rotate-45' : '-translate-y-1.5'
-            }`}></span>
-            <span className={`relative block w-6 h-0.5 bg-white transition-all duration-300 ${
-              isMenuOpen ? 'opacity-0' : ''
-            }`}></span>
-            <span className={`relative block w-6 h-0.5 bg-white transition-all duration-300 ${
-              isMenuOpen ? '-rotate-45' : 'translate-y-1.5'
-            }`}></span>
+            {isMenuOpen ? <X className="h-6 w-6 stroke-white" /> : <Menu className="h-6 w-6 stroke-white" />}
           </button>
         </NavbarContent>
 
@@ -89,10 +85,22 @@ export default function App() {
           ))}
         </NavbarContent>
 
-        <NavbarContent className="hidden sm:flex" justify="end">
-          <NavbarBrand onClick={() => navigate('/')} className="cursor-pointer">
-            <img src={logoNfk} alt="Logo" className="h-[100px] w-[100px] object-cover rounded-full" />
-          </NavbarBrand>
+        <NavbarContent justify="end">
+          <NavbarItem>
+            <a
+              href={GOOGLE_MAPS_REVIEWS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Deixa uma avaliação no Google Maps"
+              title="Deixa uma avaliação no Google Maps"
+              className="flex items-center gap-2 p-1 text-white transition-colors hover:text-nfk-red"
+            >
+              <img src={mapPin} alt="" className="h-10 sm:h-12 w-auto" />
+              <span className="hidden lg:block font-bebas text-lg leading-none">
+                Deixa uma avaliação
+              </span>
+            </a>
+          </NavbarItem>
         </NavbarContent>
       </Navbar>
 

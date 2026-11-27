@@ -21,7 +21,7 @@ const ClassEntry = ({ classInfo, morning }) => (
 
 const Timetable = ({ schedule, isSingleDay }) => {
   return (
-    <section className="py-20 px-4 bg-nfk-black">
+    <section className="py-8 sm:py-20 px-4 bg-nfk-black">
       <div className="max-w-7xl mx-auto">
 
         <div className={`grid gap-6 ${

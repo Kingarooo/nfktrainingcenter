@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { ChevronDown } from "lucide-react";
 import Timetable from "./Timetable";
 import ActionButton from "../../components/shared/ActionButton";
 
@@ -14,7 +15,7 @@ const kickboxingMuaythaiSchedule = {
   ],
   Terça: [
     { time: "18:00", class: "Kick/Muay Funcional e Bag Workout" },
-    { time: "19:00 - 20:30", class: "Kick/Muay Geral" }
+    { time: "19:00", class: "Kick/Muay Geral" }
   ],
   Quarta: [
     { time: "07:00", class: "Kick/Muay Geral" },
@@ -44,11 +45,11 @@ const juniorPerformanceSchedule = {
     { time: "18:00", class: "JR Performance II" }
   ],
   Quarta: [],
-  Quinta: [
+  Quinta: [],
+  Sexta: [
     { time: "17:15 - 18:00", class: "JR Performance I" },
     { time: "18:00", class: "JR Performance II" }
   ],
-  Sexta: [],
   Sábado: [
     { time: "09:15 - 10:00", class: "JR Performance I" },
     { time: "10:00", class: "JR Performance II" }
@@ -158,10 +159,40 @@ const scheduleOptions = [
   },
 ];
 
+const daysByIndex = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+
 const Schedules = () => {
   const [selected, setSelected] = useState("Todos");
-  const [selectedDay, setSelectedDay] = useState("Toda a Semana");
+  const [desktopDay, setDesktopDay] = useState("Toda a Semana");
+  const [mobileDay, setMobileDay] = useState("Hoje");
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia("(max-width: 639px)").matches);
+  const [today, setToday] = useState(() => daysByIndex[new Date().getDay()]);
+  const selectedDay = isMobile ? (mobileDay === "Hoje" ? today : mobileDay) : desktopDay;
   const selectedSchedule = scheduleOptions.find(opt => opt.key === selected)?.schedule;
+
+  React.useEffect(() => {
+    const media = window.matchMedia("(max-width: 639px)");
+    const update = () => setIsMobile(media.matches);
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  React.useEffect(() => {
+    let timer;
+    const update = () => {
+      const now = new Date();
+      setToday(daysByIndex[now.getDay()]);
+      const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      clearTimeout(timer);
+      timer = setTimeout(update, midnight - now);
+    };
+    update();
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, []);
 
   // Keep the URL hash in sync with the currently selected sport (no history entries)
   React.useEffect(() => {
@@ -204,11 +235,35 @@ const Schedules = () => {
           <h2 className="font-bebas text-5xl md:text-6xl mb-4 text-nfk-red">
             HORÁRIOS
           </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto px-4 text-md">
-            TODAS AS AULAS TÊM DURAÇÃO DE 1H
-          </p>
         </div>
-      <div className="flex gap-4 justify-center mb-4 flex-wrap">
+      <div className="flex gap-3 px-4 mb-4 sm:hidden">
+        <div className="relative min-w-0 flex-1">
+          <select
+            aria-label="Modalidade"
+            value={selected}
+            onChange={(event) => setSelected(event.target.value)}
+            className="w-full appearance-none rounded-lg border-2 border-white/30 bg-nfk-gray px-3 py-3 pr-9 font-bebas text-base text-white"
+          >
+            {scheduleOptions.map((option) => (
+              <option key={option.key} value={option.key}>{option.labels.join(" / ")}</option>
+            ))}
+          </select>
+          <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white" />
+        </div>
+        <div className="relative min-w-0 flex-1">
+          <select
+            aria-label="Dia"
+            value={mobileDay}
+            onChange={(event) => setMobileDay(event.target.value)}
+            className="w-full appearance-none rounded-lg border-2 border-white/30 bg-nfk-gray px-3 py-3 pr-9 font-bebas text-base text-white"
+          >
+            <option value="Hoje">Hoje</option>
+            {dayOptions.map((day) => <option key={day} value={day}>{day}</option>)}
+          </select>
+          <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white" />
+        </div>
+      </div>
+      <div className="hidden sm:flex gap-4 justify-center mb-4 flex-wrap">
         {scheduleOptions.map((option) => (
           <ActionButton
             key={option.key}
@@ -223,13 +278,13 @@ const Schedules = () => {
       </div>
 
       {/* Day Selection */}
-      <div className="flex gap-2 justify-center  flex-wrap max-w-4xl mx-auto">
+      <div className="hidden sm:flex gap-2 justify-center flex-wrap max-w-4xl mx-auto">
         {dayOptions.map((day) => (
           <button
             key={day}
-            onClick={() => setSelectedDay(day)}
+            onClick={() => setDesktopDay(day)}
             className={`px-4 py-2 rounded-lg font-bebas text-sm transition-all duration-300 border-2 
-              ${selectedDay === day 
+              ${desktopDay === day
                 ? 'bg-nfk-red/20 text-nfk-red border-nfk-red shadow-lg shadow-nfk-red/20' 
                 : 'bg-white/10 text-white border-white/30 hover:bg-white/20 hover:border-white/50'
               }`}
